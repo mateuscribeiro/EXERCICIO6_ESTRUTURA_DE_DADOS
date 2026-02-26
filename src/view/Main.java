@@ -1,13 +1,32 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+package view;
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+import java.util.Scanner;
+import controller.SomaRecursiva;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Informe o primeiro número natural: ");
+        int a = sc.nextInt();
+
+        System.out.print("Informe o segundo número natural: ");
+        int b = sc.nextInt();
+
+        if (a < 0 || b < 0) {
+            System.out.println("Os números devem ser naturais (maiores ou iguais a zero).");
+        } else {
+
+            // Instanciando a classe recursiva
+            SomaRecursiva soma = new SomaRecursiva();
+
+            int resultado = soma.somar(a, b);
+
+            System.out.println("Resultado da soma: " + resultado);
+        }
+
+        sc.close();
+    }
 }
